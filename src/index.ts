@@ -81,10 +81,10 @@ const syncMotoristasGlobus = async () => {
 }
 
 const syncViagensGlobus = async () => {
-  // const inicio = startOfWeek(subWeeks(new Date(), 2), { weekStartsOn: 1 })
-  // const fim = endOfWeek(addWeeks(new Date(), 0), { weekStartsOn: 1 })
-  const inicio = parseISO('2026-05-01T00:00:00')
-  const fim = parseISO('2026-12-10T23:59:59')
+  const inicio = startOfWeek(subWeeks(new Date(), 2), { weekStartsOn: 1 })
+  const fim = endOfWeek(addWeeks(new Date(), 0), { weekStartsOn: 1 })
+  // const inicio = parseISO('2026-05-01T00:00:00')
+  // const fim = parseISO('2026-12-10T23:59:59')
 
   console.log(`Sincronizando dados de ${format(inicio, 'dd/MM/yyyy HH:mm:ss')} a ${format(fim, 'dd/MM/yyyy HH:mm:ss')}`)
 
