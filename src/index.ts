@@ -1,5 +1,5 @@
 import "dotenv/config"
-import axios from "axios"
+import { enviar } from "./globusApi.js"
 import { startOfWeek, endOfWeek, subWeeks, addWeeks, format, parseISO } from 'date-fns'
 import { CronJob } from 'cron';
 
@@ -22,11 +22,7 @@ const syncCarrosGlobus = async () => {
       PREFIXOVEIC
   `)
 
-  await axios.post("https://login.teleconsult.com.br/api/inbound/globus/carros", {
-    id_empresa: process.env.ID_EMPRESA,
-    token: process.env.TOKEN,
-    data: data
-  })
+  await enviar("carros", data)
 }
 
 const syncLinhasGlobus = async () => {
@@ -46,11 +42,7 @@ const syncLinhasGlobus = async () => {
       CODIGOORGCONC is not null
   `)
 
-  await axios.post("https://login.teleconsult.com.br/api/inbound/globus/linhas", {
-    id_empresa: process.env.ID_EMPRESA,
-    token: process.env.TOKEN,
-    data: data
-  })
+  await enviar("linhas", data)
 }
 
 const syncMotoristasGlobus = async () => {
@@ -73,11 +65,7 @@ const syncMotoristasGlobus = async () => {
       f.SITUACAOFUNC = 'A' or f.SITUACAOFUNC = 'F'
   `)
 
-  await axios.post("https://login.teleconsult.com.br/api/inbound/globus/motoristas", {
-    id_empresa: process.env.ID_EMPRESA,
-    token: process.env.TOKEN,
-    data: data
-  })
+  await enviar("motoristas", data)
 }
 
 const syncViagensGlobus = async () => {
@@ -128,11 +116,7 @@ const syncViagensGlobus = async () => {
     const chunk = data.slice(i, i + CHUNK_SIZE)
     console.log(`Enviando chunk ${Math.floor(i / CHUNK_SIZE) + 1}/${Math.ceil(data.length / CHUNK_SIZE)} (${chunk.length} viagens)...`)
 
-    await axios.post("https://login.teleconsult.com.br/api/inbound/globus/viagens", {
-      id_empresa: process.env.ID_EMPRESA,
-      token: process.env.TOKEN,
-      data: chunk
-    })
+    await enviar("viagens", chunk)
   }
 }
 

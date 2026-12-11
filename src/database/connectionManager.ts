@@ -10,15 +10,6 @@ const config = {
 
 const testConnString = `(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=${process.env.ORCL_HOST})(PORT=${process.env.ORCL_PORT}))(CONNECT_DATA=(SID=${process.env.ORCL_SID})))`;
 
-console.log(testConnString);
-console.log({
-	connection: {
-		user: process.env.ORCL_USER,
-		password: process.env.ORCL_PASS,
-		connectString: testConnString,
-	},
-});
-
 config.production = {
 	client: "oracledb",
 	connection: {

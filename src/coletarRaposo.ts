@@ -1,5 +1,5 @@
 import "dotenv/config"
-import axios from "axios"
+import { enviar } from "./globusApi.js"
 import { startOfWeek, endOfWeek, subWeeks, addWeeks, format, parseISO } from 'date-fns'
 import { CronJob } from 'cron';
 
@@ -25,11 +25,7 @@ const syncCarrosGlobus = async () => {
   console.log("Enviando dados de carros para a API do Globus...")
   console.log(`Total de carros a serem enviados: ${data.length}`)
 
-  await axios.post("https://login.teleconsult.com.br/api/inbound/globus/carros", {
-    id_empresa: process.env.ID_EMPRESA,
-    token: process.env.TOKEN,
-    data: data
-  })
+  await enviar("carros", data)
 }
 
 const syncLinhasGlobus = async () => {
@@ -52,11 +48,7 @@ const syncLinhasGlobus = async () => {
   console.log("Enviando dados de linhas para a API do Globus...")
   console.log(`Total de linhas a serem enviadas: ${data.length}`)
 
-  await axios.post("https://login.teleconsult.com.br/api/inbound/globus/linhas", {
-    id_empresa: process.env.ID_EMPRESA,
-    token: process.env.TOKEN,
-    data: data
-  })
+  await enviar("linhas", data)
 }
 
 const syncMotoristasGlobus = async () => {
@@ -82,11 +74,7 @@ const syncMotoristasGlobus = async () => {
   console.log("Enviando dados de motoristas para a API do Globus...")
   console.log(`Total de motoristas a serem enviados: ${data.length}`)
 
-  await axios.post("https://login.teleconsult.com.br/api/inbound/globus/motoristas", {
-    id_empresa: process.env.ID_EMPRESA,
-    token: process.env.TOKEN,
-    data: data
-  })
+  await enviar("motoristas", data)
 }
 
 const syncViagensGlobus = async () => {
@@ -145,11 +133,7 @@ const syncViagensGlobus = async () => {
 
     console.log(`Enviando chunk ${chunkIndex}/${totalChunks} (${chunk.length} viagens)...`)
 
-    await axios.post("https://login.teleconsult.com.br/api/inbound/globus/viagens", {
-      id_empresa: process.env.ID_EMPRESA,
-      token: process.env.TOKEN,
-      data: chunk
-    })
+    await enviar("viagens", chunk)
 
     console.log(`Chunk ${chunkIndex}/${totalChunks} enviado com sucesso.`)
   }
